@@ -2,6 +2,18 @@
 
 English | [中文](./CHANGELOG.zh.md)
 
+## 1.48.0 - 2026-12-10
+
+### Features
+- Add an MCP distribution catalog for all 19 skills with resource hashes, dependency and capability declarations, and built-in synchronization defaults.
+- Add shared MCP adapters for image, video, text and external workflows while preserving existing local skill installation.
+
+### Documentation
+- Define the MCP server integration contract, including immutable snapshots, atomic activation, last-good fallback, on-demand loading and execution boundaries.
+
+### Maintenance
+- Add a deterministic manifest generator, validation tests and CI checks for stale catalogs, unsafe paths and invalid dependencies.
+
 ## 1.47.1 - 2026-03-06
 
 ### Documentation
