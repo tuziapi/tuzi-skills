@@ -4,6 +4,12 @@ English | [中文](./README.md)
 
 AI content generation skills for Claude Code and OpenClaw, powered by Tuzi API (api.tu-zi.com).
 
+## MCP server integration
+
+MCP servers can discover all 19 skills through [`mcp/manifest.json`](./mcp/manifest.json), then load skill instructions, references and MCP adapters on demand. The catalog includes defaults for the repository, `main` branch, skill directory and synchronization policy; users do not need to configure individual skills or install them locally.
+
+Implement synchronization, validation, caching and tool mapping using the [MCP integration contract](./mcp/README.md) (Chinese). Skills provide workflows, while the host supplies execution tools. Publishing, compression, browser operations and PPTX/PDF export require additional capabilities beyond image and video generation.
+
 ## Prerequisites
 
 - Node.js environment installed

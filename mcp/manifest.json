@@ -1,0 +1,1862 @@
+{
+  "schema_version": 1,
+  "version": "1.48.0",
+  "defaults": {
+    "repository": "https://github.com/tuziapi/tuzi-skills.git",
+    "ref": "main",
+    "manifest_path": "mcp/manifest.json",
+    "skills_path": "skills",
+    "sync": {
+      "enabled": true,
+      "on_startup": true,
+      "interval_seconds": 300,
+      "failure_policy": "use_last_good",
+      "activation": "atomic",
+      "execute_scripts": false
+    }
+  },
+  "instructions": "mcp/INSTRUCTIONS.md",
+  "capabilities": {
+    "image_generation": {
+      "suggested_tools": [
+        "generate_image"
+      ],
+      "description": "图片生成；异步结果按实际工具协议查询，例如 get_image_result。"
+    },
+    "video_generation": {
+      "suggested_tools": [
+        "submit_video",
+        "get_video"
+      ],
+      "description": "提交并查询视频任务；需宿主启用视频能力。"
+    },
+    "image_compression": {
+      "suggested_tools": [],
+      "description": "对原始图片文件进行压缩和格式转换。"
+    },
+    "markdown_rendering": {
+      "suggested_tools": [],
+      "description": "执行 Markdown 主题与插件渲染，输出 HTML。"
+    },
+    "document_export": {
+      "suggested_tools": [],
+      "description": "将页面图片导出为真实 PPTX/PDF 文件。"
+    },
+    "video_editing": {
+      "suggested_tools": [],
+      "description": "视频抽帧、拼接、音轨和字幕处理，按实际子能力使用。"
+    },
+    "file_write": {
+      "suggested_tools": [],
+      "description": "在用户授权的目标文件或仓库中保存结果。"
+    },
+    "web_content_read": {
+      "suggested_tools": [],
+      "description": "从网页读取真实内容；必要时使用已授权浏览器会话。"
+    },
+    "x_content_read": {
+      "suggested_tools": [],
+      "description": "读取 X 推文、线程或文章的真实内容。"
+    },
+    "x_publish": {
+      "suggested_tools": [],
+      "description": "使用授权账号发布到 X。"
+    },
+    "wechat_publish": {
+      "suggested_tools": [],
+      "description": "使用授权账号保存公众号草稿或发布内容。"
+    },
+    "gemini_web_session": {
+      "suggested_tools": [],
+      "description": "独立接入 Gemini Web 会话。"
+    }
+  },
+  "skills": [
+    {
+      "id": "tuzi-article-illustrator",
+      "name": "tuzi-article-illustrator",
+      "description": "分析文章结构，识别需要配图的位置，通过类型×风格二维方法生成插图。当用户要求\"为文章配图\"、\"添加插图\"、\"生成文章图片\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "illustration_plan",
+        "images"
+      ],
+      "limitations": [],
+      "entrypoint": "skills/tuzi-article-illustrator/SKILL.md",
+      "resources": [
+        "skills/tuzi-article-illustrator/prompts/system.md",
+        "skills/tuzi-article-illustrator/references/config/first-time-setup.md",
+        "skills/tuzi-article-illustrator/references/config/preferences-schema.md",
+        "skills/tuzi-article-illustrator/references/prompt-construction.md",
+        "skills/tuzi-article-illustrator/references/styles.md",
+        "skills/tuzi-article-illustrator/references/styles/blueprint.md",
+        "skills/tuzi-article-illustrator/references/styles/chalkboard.md",
+        "skills/tuzi-article-illustrator/references/styles/editorial.md",
+        "skills/tuzi-article-illustrator/references/styles/elegant.md",
+        "skills/tuzi-article-illustrator/references/styles/fantasy-animation.md",
+        "skills/tuzi-article-illustrator/references/styles/flat-doodle.md",
+        "skills/tuzi-article-illustrator/references/styles/flat.md",
+        "skills/tuzi-article-illustrator/references/styles/intuition-machine.md",
+        "skills/tuzi-article-illustrator/references/styles/minimal.md",
+        "skills/tuzi-article-illustrator/references/styles/nature.md",
+        "skills/tuzi-article-illustrator/references/styles/notion.md",
+        "skills/tuzi-article-illustrator/references/styles/pixel-art.md",
+        "skills/tuzi-article-illustrator/references/styles/playful.md",
+        "skills/tuzi-article-illustrator/references/styles/retro.md",
+        "skills/tuzi-article-illustrator/references/styles/scientific.md",
+        "skills/tuzi-article-illustrator/references/styles/sketch-notes.md",
+        "skills/tuzi-article-illustrator/references/styles/sketch.md",
+        "skills/tuzi-article-illustrator/references/styles/vector-illustration.md",
+        "skills/tuzi-article-illustrator/references/styles/vintage.md",
+        "skills/tuzi-article-illustrator/references/styles/warm.md",
+        "skills/tuzi-article-illustrator/references/styles/watercolor.md",
+        "skills/tuzi-article-illustrator/references/usage.md",
+        "skills/tuzi-article-illustrator/references/workflow.md"
+      ]
+    },
+    {
+      "id": "tuzi-comic",
+      "name": "tuzi-comic",
+      "description": "知识漫画创作工具，支持多种画风和语调。创建原创教育漫画，包含详细分镜布局和顺序图片生成。当用户要求创建\"知识漫画\"、\"教育漫画\"、\"传记漫画\"、\"教程漫画\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [
+        "document_export"
+      ],
+      "outputs": [
+        "storyboard",
+        "page_images"
+      ],
+      "limitations": [
+        "合并 PDF 需要额外的文档导出工具。"
+      ],
+      "entrypoint": "skills/tuzi-comic/SKILL.md",
+      "resources": [
+        "skills/tuzi-comic/references/analysis-framework.md",
+        "skills/tuzi-comic/references/art-styles/chalk.md",
+        "skills/tuzi-comic/references/art-styles/ink-brush.md",
+        "skills/tuzi-comic/references/art-styles/ligne-claire.md",
+        "skills/tuzi-comic/references/art-styles/manga.md",
+        "skills/tuzi-comic/references/art-styles/realistic.md",
+        "skills/tuzi-comic/references/auto-selection.md",
+        "skills/tuzi-comic/references/base-prompt.md",
+        "skills/tuzi-comic/references/character-template.md",
+        "skills/tuzi-comic/references/config/first-time-setup.md",
+        "skills/tuzi-comic/references/config/preferences-schema.md",
+        "skills/tuzi-comic/references/config/watermark-guide.md",
+        "skills/tuzi-comic/references/layouts/cinematic.md",
+        "skills/tuzi-comic/references/layouts/dense.md",
+        "skills/tuzi-comic/references/layouts/mixed.md",
+        "skills/tuzi-comic/references/layouts/splash.md",
+        "skills/tuzi-comic/references/layouts/standard.md",
+        "skills/tuzi-comic/references/layouts/webtoon.md",
+        "skills/tuzi-comic/references/ohmsha-guide.md",
+        "skills/tuzi-comic/references/partial-workflows.md",
+        "skills/tuzi-comic/references/presets/ohmsha.md",
+        "skills/tuzi-comic/references/presets/shoujo.md",
+        "skills/tuzi-comic/references/presets/wuxia.md",
+        "skills/tuzi-comic/references/storyboard-template.md",
+        "skills/tuzi-comic/references/tones/action.md",
+        "skills/tuzi-comic/references/tones/dramatic.md",
+        "skills/tuzi-comic/references/tones/energetic.md",
+        "skills/tuzi-comic/references/tones/neutral.md",
+        "skills/tuzi-comic/references/tones/romantic.md",
+        "skills/tuzi-comic/references/tones/vintage.md",
+        "skills/tuzi-comic/references/tones/warm.md",
+        "skills/tuzi-comic/references/workflow.md"
+      ]
+    },
+    {
+      "id": "tuzi-compress-image",
+      "name": "tuzi-compress-image",
+      "description": "将图片压缩为 WebP（默认）或 PNG 格式，自动选择压缩工具。当用户要求\"压缩图片\"、\"优化图片\"、\"转换为webp\"或减小图片文件大小时使用。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "image_compression"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "compressed_image"
+      ],
+      "limitations": [
+        "生成图片不能代替压缩原始文件；需要真正的图片压缩工具。"
+      ],
+      "entrypoint": "skills/tuzi-compress-image/SKILL.md",
+      "resources": []
+    },
+    {
+      "id": "tuzi-copy-polish",
+      "name": "tuzi-copy-polish",
+      "description": "优化社交媒体文案，支持小红书、X/Twitter、抖音、微信等平台。根据平台特性调整文风、长度、标签和排版。当用户要求\"优化文案\"、\"润色推文\"、\"改写小红书文案\"、\"polish copy\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/text.md",
+      "dependencies": [],
+      "required_capabilities": [],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "polished_copy"
+      ],
+      "limitations": [
+        "向原文件追加结果需要宿主提供文件写入能力。"
+      ],
+      "entrypoint": "skills/tuzi-copy-polish/SKILL.md",
+      "resources": [
+        "skills/tuzi-copy-polish/references/config/preferences-schema.md",
+        "skills/tuzi-copy-polish/references/platforms/douyin.md",
+        "skills/tuzi-copy-polish/references/platforms/weixin.md",
+        "skills/tuzi-copy-polish/references/platforms/x-twitter.md",
+        "skills/tuzi-copy-polish/references/platforms/xiaohongshu.md"
+      ]
+    },
+    {
+      "id": "tuzi-cover-image",
+      "name": "tuzi-cover-image",
+      "description": "生成文章封面图片，包含 5 个维度（类型、色板、渲染、文字、氛围），组合 9 种色板和 6 种渲染风格。支持电影宽幅（2.35:1）、宽屏（16:9）和方形（1:1）比例。当用户要求\"生成封面\"、\"创建文章封面\"、\"做封面图\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "cover_image"
+      ],
+      "limitations": [],
+      "entrypoint": "skills/tuzi-cover-image/SKILL.md",
+      "resources": [
+        "skills/tuzi-cover-image/references/auto-selection.md",
+        "skills/tuzi-cover-image/references/base-prompt.md",
+        "skills/tuzi-cover-image/references/compatibility.md",
+        "skills/tuzi-cover-image/references/config/first-time-setup.md",
+        "skills/tuzi-cover-image/references/config/preferences-schema.md",
+        "skills/tuzi-cover-image/references/config/watermark-guide.md",
+        "skills/tuzi-cover-image/references/dimensions/font.md",
+        "skills/tuzi-cover-image/references/dimensions/mood.md",
+        "skills/tuzi-cover-image/references/dimensions/text.md",
+        "skills/tuzi-cover-image/references/palettes/cool.md",
+        "skills/tuzi-cover-image/references/palettes/dark.md",
+        "skills/tuzi-cover-image/references/palettes/earth.md",
+        "skills/tuzi-cover-image/references/palettes/elegant.md",
+        "skills/tuzi-cover-image/references/palettes/mono.md",
+        "skills/tuzi-cover-image/references/palettes/pastel.md",
+        "skills/tuzi-cover-image/references/palettes/retro.md",
+        "skills/tuzi-cover-image/references/palettes/vivid.md",
+        "skills/tuzi-cover-image/references/palettes/warm.md",
+        "skills/tuzi-cover-image/references/renderings/chalk.md",
+        "skills/tuzi-cover-image/references/renderings/digital.md",
+        "skills/tuzi-cover-image/references/renderings/flat-vector.md",
+        "skills/tuzi-cover-image/references/renderings/hand-drawn.md",
+        "skills/tuzi-cover-image/references/renderings/painterly.md",
+        "skills/tuzi-cover-image/references/renderings/pixel.md",
+        "skills/tuzi-cover-image/references/style-presets.md",
+        "skills/tuzi-cover-image/references/types.md",
+        "skills/tuzi-cover-image/references/visual-elements.md",
+        "skills/tuzi-cover-image/references/workflow/confirm-options.md",
+        "skills/tuzi-cover-image/references/workflow/prompt-template.md",
+        "skills/tuzi-cover-image/references/workflow/reference-images.md"
+      ]
+    },
+    {
+      "id": "tuzi-danger-gemini-web",
+      "name": "tuzi-danger-gemini-web",
+      "description": "通过逆向工程的 Gemini Web API 生成图片和文本。支持文本生成、提示词生图、参考图片视觉输入和多轮对话。当其他技能需要图片生成后端，或用户要求\"用Gemini生成图片\"、\"Gemini文本生成\"时使用。",
+      "category": "ai-generation-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "gemini_web_session"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "text",
+        "images"
+      ],
+      "limitations": [
+        "需要独立的 Gemini Web 会话与用户同意；不能自动替换成收费的图片或文本 API。"
+      ],
+      "entrypoint": "skills/tuzi-danger-gemini-web/SKILL.md",
+      "resources": []
+    },
+    {
+      "id": "tuzi-danger-x-to-markdown",
+      "name": "tuzi-danger-x-to-markdown",
+      "description": "将 X (Twitter) 推文和文章转换为带 YAML front matter 的 Markdown。使用逆向工程 API，需要用户同意。当用户提到\"X转markdown\"、\"保存推文\"、或提供 x.com/twitter.com 链接时使用。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "x_content_read"
+      ],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "markdown"
+      ],
+      "limitations": [
+        "读取 X 内容需要专用抓取工具及原技能要求的用户同意；不能凭链接编造正文。"
+      ],
+      "entrypoint": "skills/tuzi-danger-x-to-markdown/SKILL.md",
+      "resources": [
+        "skills/tuzi-danger-x-to-markdown/references/config/first-time-setup.md"
+      ]
+    },
+    {
+      "id": "tuzi-format-markdown",
+      "name": "tuzi-format-markdown",
+      "description": "格式化纯文本或 Markdown 文件，添加 frontmatter、标题、摘要、小标题、加粗、列表和代码块。当用户要求\"格式化markdown\"、\"美化文章\"、\"添加格式\"或改善文章排版时使用。输出到 {filename}-formatted.md。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/text.md",
+      "dependencies": [],
+      "required_capabilities": [],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "formatted_markdown"
+      ],
+      "limitations": [
+        "可在对话中返回排版结果；本地脚本的自动纠错与文件落盘需要额外工具。"
+      ],
+      "entrypoint": "skills/tuzi-format-markdown/SKILL.md",
+      "resources": []
+    },
+    {
+      "id": "tuzi-image-gen",
+      "name": "tuzi-image-gen",
+      "description": "通过兔子API（nano-banana 模型）、Google、OpenAI、DashScope 和 Replicate 进行 AI 图片生成。支持文生图、参考图片、宽高比、模型选择，以及 OpenAI 兼容网关方言切换。当用户要求生成、创建或绘制图片时使用。",
+      "category": "ai-generation-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "images"
+      ],
+      "limitations": [
+        "仅支持宿主图片工具实际开放的模型、尺寸和参考图参数。"
+      ],
+      "entrypoint": "skills/tuzi-image-gen/SKILL.md",
+      "resources": [
+        "skills/tuzi-image-gen/references/config/first-time-setup.md",
+        "skills/tuzi-image-gen/references/config/preferences-schema.md"
+      ]
+    },
+    {
+      "id": "tuzi-infographic",
+      "name": "tuzi-infographic",
+      "description": "生成专业信息图，包含 21 种布局类型和 20 种视觉风格。分析内容，推荐布局×风格组合，生成可发布的信息图。当用户要求创建\"信息图\"、\"可视化\"、\"高密度信息大图\"、\"visual summary\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "infographic"
+      ],
+      "limitations": [],
+      "entrypoint": "skills/tuzi-infographic/SKILL.md",
+      "resources": [
+        "skills/tuzi-infographic/references/analysis-framework.md",
+        "skills/tuzi-infographic/references/base-prompt.md",
+        "skills/tuzi-infographic/references/layouts/bento-grid.md",
+        "skills/tuzi-infographic/references/layouts/binary-comparison.md",
+        "skills/tuzi-infographic/references/layouts/bridge.md",
+        "skills/tuzi-infographic/references/layouts/circular-flow.md",
+        "skills/tuzi-infographic/references/layouts/comic-strip.md",
+        "skills/tuzi-infographic/references/layouts/comparison-matrix.md",
+        "skills/tuzi-infographic/references/layouts/dashboard.md",
+        "skills/tuzi-infographic/references/layouts/dense-modules.md",
+        "skills/tuzi-infographic/references/layouts/funnel.md",
+        "skills/tuzi-infographic/references/layouts/hierarchical-layers.md",
+        "skills/tuzi-infographic/references/layouts/hub-spoke.md",
+        "skills/tuzi-infographic/references/layouts/iceberg.md",
+        "skills/tuzi-infographic/references/layouts/isometric-map.md",
+        "skills/tuzi-infographic/references/layouts/jigsaw.md",
+        "skills/tuzi-infographic/references/layouts/linear-progression.md",
+        "skills/tuzi-infographic/references/layouts/periodic-table.md",
+        "skills/tuzi-infographic/references/layouts/story-mountain.md",
+        "skills/tuzi-infographic/references/layouts/structural-breakdown.md",
+        "skills/tuzi-infographic/references/layouts/tree-branching.md",
+        "skills/tuzi-infographic/references/layouts/venn-diagram.md",
+        "skills/tuzi-infographic/references/layouts/winding-roadmap.md",
+        "skills/tuzi-infographic/references/structured-content-template.md",
+        "skills/tuzi-infographic/references/styles/aged-academia.md",
+        "skills/tuzi-infographic/references/styles/bold-graphic.md",
+        "skills/tuzi-infographic/references/styles/chalkboard.md",
+        "skills/tuzi-infographic/references/styles/claymation.md",
+        "skills/tuzi-infographic/references/styles/corporate-memphis.md",
+        "skills/tuzi-infographic/references/styles/craft-handmade.md",
+        "skills/tuzi-infographic/references/styles/cyberpunk-neon.md",
+        "skills/tuzi-infographic/references/styles/ikea-manual.md",
+        "skills/tuzi-infographic/references/styles/kawaii.md",
+        "skills/tuzi-infographic/references/styles/knolling.md",
+        "skills/tuzi-infographic/references/styles/lego-brick.md",
+        "skills/tuzi-infographic/references/styles/morandi-journal.md",
+        "skills/tuzi-infographic/references/styles/origami.md",
+        "skills/tuzi-infographic/references/styles/pixel-art.md",
+        "skills/tuzi-infographic/references/styles/pop-laboratory.md",
+        "skills/tuzi-infographic/references/styles/retro-pop-grid.md",
+        "skills/tuzi-infographic/references/styles/storybook-watercolor.md",
+        "skills/tuzi-infographic/references/styles/subway-map.md",
+        "skills/tuzi-infographic/references/styles/technical-schematic.md",
+        "skills/tuzi-infographic/references/styles/ui-wireframe.md"
+      ]
+    },
+    {
+      "id": "tuzi-markdown-to-html",
+      "name": "tuzi-markdown-to-html",
+      "description": "将 Markdown 转换为带样式的 HTML，支持微信公众号兼容主题。支持代码高亮、数学公式、PlantUML、脚注、提示框和信息图。当用户要求 \"markdown to html\"、\"md转html\"、\"转换为html\" 时使用。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "markdown_rendering"
+      ],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "styled_html"
+      ],
+      "limitations": [
+        "完整主题、公式、图表及内联 CSS 依赖真正的渲染器，文本模型不能保证等价转换。"
+      ],
+      "entrypoint": "skills/tuzi-markdown-to-html/SKILL.md",
+      "resources": []
+    },
+    {
+      "id": "tuzi-post-to-wechat",
+      "name": "tuzi-post-to-wechat",
+      "description": "通过 API 或 Chrome CDP 发布内容到微信公众号。支持文章发布（HTML、Markdown 或纯文本输入）和图文消息发布（多图）。当用户提到\"发布公众号\"、\"微信公众号\"、\"贴图\"、\"图文\"、\"文章\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "wechat_publish"
+      ],
+      "optional_capabilities": [
+        "markdown_rendering"
+      ],
+      "outputs": [
+        "wechat_draft_or_post"
+      ],
+      "limitations": [
+        "需要微信公众号发布工具与授权；生成文章不等于已保存草稿或发布。"
+      ],
+      "entrypoint": "skills/tuzi-post-to-wechat/SKILL.md",
+      "resources": [
+        "skills/tuzi-post-to-wechat/references/article-posting.md",
+        "skills/tuzi-post-to-wechat/references/config/first-time-setup.md",
+        "skills/tuzi-post-to-wechat/references/image-text-posting.md"
+      ]
+    },
+    {
+      "id": "tuzi-post-to-x",
+      "name": "tuzi-post-to-x",
+      "description": "发布内容和文章到 X (Twitter)。支持带图片/视频的普通推文和 X Articles（长文 Markdown）。使用真实 Chrome 配合 CDP 绕过反自动化检测。当用户要求\"发推\"、\"发布到X\"、\"发Twitter\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "x_publish"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "x_post_or_article"
+      ],
+      "limitations": [
+        "需要 X 发布工具与授权；生成文案不等于已发推。"
+      ],
+      "entrypoint": "skills/tuzi-post-to-x/SKILL.md",
+      "resources": [
+        "skills/tuzi-post-to-x/references/articles.md",
+        "skills/tuzi-post-to-x/references/regular-posts.md"
+      ]
+    },
+    {
+      "id": "tuzi-short-video",
+      "name": "tuzi-short-video",
+      "description": "为小红书、抖音、X/Twitter、视频号等平台生成短视频内容。分析用户输入，自动适配平台规格，生成视频脚本并调用视频生成后端。当用户要求\"生成短视频\"、\"做一个视频\"、\"短视频\"或为社交平台创建视频内容时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/video.md",
+      "dependencies": [
+        "tuzi-video-gen"
+      ],
+      "required_capabilities": [
+        "video_generation"
+      ],
+      "optional_capabilities": [
+        "video_editing"
+      ],
+      "outputs": [
+        "video_script",
+        "video_clips"
+      ],
+      "limitations": [
+        "多段拼接、抽取尾帧、配音、配乐和字幕需要额外的视频编辑工具。"
+      ],
+      "entrypoint": "skills/tuzi-short-video/SKILL.md",
+      "resources": [
+        "skills/tuzi-short-video/references/config/first-time-setup.md",
+        "skills/tuzi-short-video/references/config/preferences-schema.md",
+        "skills/tuzi-short-video/references/platforms/douyin.md",
+        "skills/tuzi-short-video/references/platforms/weixin-video.md",
+        "skills/tuzi-short-video/references/platforms/x-twitter.md",
+        "skills/tuzi-short-video/references/platforms/xiaohongshu.md",
+        "skills/tuzi-short-video/references/workflows/long-video.md",
+        "skills/tuzi-short-video/references/workflows/single-video.md"
+      ]
+    },
+    {
+      "id": "tuzi-slide-deck",
+      "name": "tuzi-slide-deck",
+      "description": "从内容生成专业幻灯片图片。创建带风格说明的大纲，然后逐张生成幻灯片图片。当用户要求\"创建幻灯片\"、\"做PPT\"、\"生成演示文稿\"、\"slide deck\"时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [
+        "document_export"
+      ],
+      "outputs": [
+        "slide_outline",
+        "slide_images"
+      ],
+      "limitations": [
+        "生成幻灯片图片不等于生成可下载的 PPTX/PDF；导出需要额外工具。"
+      ],
+      "entrypoint": "skills/tuzi-slide-deck/SKILL.md",
+      "resources": [
+        "skills/tuzi-slide-deck/references/analysis-framework.md",
+        "skills/tuzi-slide-deck/references/base-prompt.md",
+        "skills/tuzi-slide-deck/references/config/preferences-schema.md",
+        "skills/tuzi-slide-deck/references/content-rules.md",
+        "skills/tuzi-slide-deck/references/design-guidelines.md",
+        "skills/tuzi-slide-deck/references/dimensions/density.md",
+        "skills/tuzi-slide-deck/references/dimensions/mood.md",
+        "skills/tuzi-slide-deck/references/dimensions/presets.md",
+        "skills/tuzi-slide-deck/references/dimensions/texture.md",
+        "skills/tuzi-slide-deck/references/dimensions/typography.md",
+        "skills/tuzi-slide-deck/references/layouts.md",
+        "skills/tuzi-slide-deck/references/modification-guide.md",
+        "skills/tuzi-slide-deck/references/outline-template.md",
+        "skills/tuzi-slide-deck/references/styles/blueprint.md",
+        "skills/tuzi-slide-deck/references/styles/bold-editorial.md",
+        "skills/tuzi-slide-deck/references/styles/chalkboard.md",
+        "skills/tuzi-slide-deck/references/styles/corporate.md",
+        "skills/tuzi-slide-deck/references/styles/dark-atmospheric.md",
+        "skills/tuzi-slide-deck/references/styles/editorial-infographic.md",
+        "skills/tuzi-slide-deck/references/styles/fantasy-animation.md",
+        "skills/tuzi-slide-deck/references/styles/intuition-machine.md",
+        "skills/tuzi-slide-deck/references/styles/minimal.md",
+        "skills/tuzi-slide-deck/references/styles/notion.md",
+        "skills/tuzi-slide-deck/references/styles/pixel-art.md",
+        "skills/tuzi-slide-deck/references/styles/scientific.md",
+        "skills/tuzi-slide-deck/references/styles/sketch-notes.md",
+        "skills/tuzi-slide-deck/references/styles/vector-illustration.md",
+        "skills/tuzi-slide-deck/references/styles/vintage.md",
+        "skills/tuzi-slide-deck/references/styles/watercolor.md"
+      ]
+    },
+    {
+      "id": "tuzi-update-claude-md",
+      "name": "tuzi-update-claude-md",
+      "description": "分析代码审查反馈或开发中发现的问题，提取通用规则并更新 CLAUDE.md 和详细规则文档。当用户说\"更新规则\"、\"添加编码规则\"、\"update claude md\"或发现需要记录的编码模式时使用。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/text.md",
+      "dependencies": [],
+      "required_capabilities": [],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "proposed_rules"
+      ],
+      "limitations": [
+        "缺少仓库读写能力时只提供规则建议；不能宣称已修改 CLAUDE.md。"
+      ],
+      "entrypoint": "skills/tuzi-update-claude-md/SKILL.md",
+      "resources": []
+    },
+    {
+      "id": "tuzi-url-to-markdown",
+      "name": "tuzi-url-to-markdown",
+      "description": "通过 Chrome CDP 抓取任意 URL 并转换为 Markdown。支持两种模式——页面加载后自动抓取，或等待用户信号（适用于需要登录的页面）。当用户要求将网页保存为 Markdown 时使用。",
+      "category": "utility-skills",
+      "adapter": "mcp/adapters/external.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "web_content_read"
+      ],
+      "optional_capabilities": [
+        "file_write"
+      ],
+      "outputs": [
+        "markdown"
+      ],
+      "limitations": [
+        "需要浏览器或网页读取工具；登录页需要用户自己的授权会话。"
+      ],
+      "entrypoint": "skills/tuzi-url-to-markdown/SKILL.md",
+      "resources": [
+        "skills/tuzi-url-to-markdown/references/config/first-time-setup.md"
+      ]
+    },
+    {
+      "id": "tuzi-video-gen",
+      "name": "tuzi-video-gen",
+      "description": "通过兔子API进行AI视频生成。支持 Veo、Sora、Kling、Seedance 等模型，单视频和长视频（多段合成）模式。当用户要求生成视频、创建视频或需要视频生成后端时使用。",
+      "category": "ai-generation-skills",
+      "adapter": "mcp/adapters/video.md",
+      "dependencies": [],
+      "required_capabilities": [
+        "video_generation"
+      ],
+      "optional_capabilities": [
+        "video_editing"
+      ],
+      "outputs": [
+        "video_clips"
+      ],
+      "limitations": [
+        "模型、时长、尺寸以工具实际能力为准；长视频拼接及尾帧衔接需要额外工具。"
+      ],
+      "entrypoint": "skills/tuzi-video-gen/SKILL.md",
+      "resources": [
+        "skills/tuzi-video-gen/references/config/first-time-setup.md",
+        "skills/tuzi-video-gen/references/config/preferences-schema.md"
+      ]
+    },
+    {
+      "id": "tuzi-xhs-images",
+      "name": "tuzi-xhs-images",
+      "description": "生成小红书信息图系列，包含 10 种视觉风格和 8 种布局。将内容拆分为 1-10 张卡通风格图片，针对小红书互动优化。当用户提到\"小红书图片\"、\"XHS图片\"、\"小红书种草\"、或需要中文社交媒体信息图时使用。",
+      "category": "content-skills",
+      "adapter": "mcp/adapters/image.md",
+      "dependencies": [
+        "tuzi-image-gen"
+      ],
+      "required_capabilities": [
+        "image_generation"
+      ],
+      "optional_capabilities": [],
+      "outputs": [
+        "image_series",
+        "copy"
+      ],
+      "limitations": [],
+      "entrypoint": "skills/tuzi-xhs-images/SKILL.md",
+      "resources": [
+        "skills/tuzi-xhs-images/references/config/first-time-setup.md",
+        "skills/tuzi-xhs-images/references/config/preferences-schema.md",
+        "skills/tuzi-xhs-images/references/config/watermark-guide.md",
+        "skills/tuzi-xhs-images/references/elements/canvas.md",
+        "skills/tuzi-xhs-images/references/elements/decorations.md",
+        "skills/tuzi-xhs-images/references/elements/image-effects.md",
+        "skills/tuzi-xhs-images/references/elements/typography.md",
+        "skills/tuzi-xhs-images/references/presets/bold.md",
+        "skills/tuzi-xhs-images/references/presets/chalkboard.md",
+        "skills/tuzi-xhs-images/references/presets/cute.md",
+        "skills/tuzi-xhs-images/references/presets/fresh.md",
+        "skills/tuzi-xhs-images/references/presets/minimal.md",
+        "skills/tuzi-xhs-images/references/presets/notion.md",
+        "skills/tuzi-xhs-images/references/presets/pop.md",
+        "skills/tuzi-xhs-images/references/presets/retro.md",
+        "skills/tuzi-xhs-images/references/presets/study-notes.md",
+        "skills/tuzi-xhs-images/references/presets/warm.md",
+        "skills/tuzi-xhs-images/references/workflows/analysis-framework.md",
+        "skills/tuzi-xhs-images/references/workflows/outline-template.md",
+        "skills/tuzi-xhs-images/references/workflows/prompt-assembly.md"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "mcp/INSTRUCTIONS.md",
+      "size": 3136,
+      "sha256": "05c77d6ff7e8df303a534acd71abad068d0bcbdecc8f071cf941344505cd226c"
+    },
+    {
+      "path": "mcp/adapters/external.md",
+      "size": 1122,
+      "sha256": "f20dab2655bdee84ef506107ffaaa02afe4410948bc87ffeee1c128ea78f8e83"
+    },
+    {
+      "path": "mcp/adapters/image.md",
+      "size": 1086,
+      "sha256": "a8d607405b88d2b02ced7c24a203bed85e6ea3fcb426b94821e6364d4d4b599b"
+    },
+    {
+      "path": "mcp/adapters/text.md",
+      "size": 611,
+      "sha256": "1ba934a2332d8e518c7bcf0e695e7d4744e23635c2329ae9928b1d0d653c2f8f"
+    },
+    {
+      "path": "mcp/adapters/video.md",
+      "size": 852,
+      "sha256": "857f8c30826f8f2daa220367d5bbf053b3f8c2c1c51bafb6e513159ed3f8f96b"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/SKILL.md",
+      "size": 5262,
+      "sha256": "33c865750b5bc1a52ffa0e4017ea4d216ed2e8d42646cd82261e86783b036851"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/prompts/system.md",
+      "size": 1080,
+      "sha256": "2683c79386d20f2c26e720a4702773be4b1fabd97519b1e48e74bca6b53e3d3e"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/config/first-time-setup.md",
+      "size": 3028,
+      "sha256": "d56650b908ae84f646cb24feb3664be6318ba9a510bb4702df85fca62e40762a"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/config/preferences-schema.md",
+      "size": 3331,
+      "sha256": "2563e27beefe424bfe55f3bae3ded33c5b6184323ace815768b01c4bcb59b955"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/prompt-construction.md",
+      "size": 6552,
+      "sha256": "00db75b5804b56b60b4e6be9458824d949fd7607e1dc8d03eea5129e94680034"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles.md",
+      "size": 6898,
+      "sha256": "d0d741a5b3cc839e18d0dd82be41de0401ce1d941f20a377997577352c65543e"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/blueprint.md",
+      "size": 1844,
+      "sha256": "4836bdd8c4fcb17694b3010fd21c091e0b2234dca2aafe0ac5fd046d5fb24f67"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/chalkboard.md",
+      "size": 2249,
+      "sha256": "242f11f226016b388c4d69f1c950fff78a0462ebe47109150b8cfde53b793366"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/editorial.md",
+      "size": 1722,
+      "sha256": "ca096334d70ff7b96ab32ec7796e0c49d60eba1fdb934249559976c33daef008"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/elegant.md",
+      "size": 1733,
+      "sha256": "8bc8ad9a290646f806e2447af513f9c4df76befae6aa3ad777b02bb514b92cfc"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/fantasy-animation.md",
+      "size": 1969,
+      "sha256": "5bc59a1780be6682a21d211b9b4289056c7f44aeba8016560bd2ef7ddb454e3d"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/flat-doodle.md",
+      "size": 1869,
+      "sha256": "094beb61d541c2b2afc73a1162a1f4962e8ef6c4caa03f67c09c2f8637b52e24"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/flat.md",
+      "size": 1688,
+      "sha256": "999afbadd7a32138e6036ee13f23da9f199e82deca351dfec2f29ed9abced28c"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/intuition-machine.md",
+      "size": 1850,
+      "sha256": "7009797b135ef1d9752b81d9bf71d4035039207602edb18b74f8c6bd82413201"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/minimal.md",
+      "size": 1607,
+      "sha256": "9f45c7852e8b053e1083737a3ca79b175556121951792f814b47f9c596be6e1a"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/nature.md",
+      "size": 1703,
+      "sha256": "44302deb399cdd5856439b493ffb74925866f238c8bc6379094cab93b05ed631"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/notion.md",
+      "size": 1636,
+      "sha256": "52efbd2587c46104e2b47bf2e259a3a1bb8546ad5ed15b274a374d9af1a5b314"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/pixel-art.md",
+      "size": 1907,
+      "sha256": "3c6a7ce22957179e3a344c4ec8085793951ba2dbab59d8315fe1b5af24a19246"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/playful.md",
+      "size": 1707,
+      "sha256": "ea58b9791b4babd3eaeb2d7285fec44ad7e58d3416ec415e564d7207d00d0940"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/retro.md",
+      "size": 1682,
+      "sha256": "6f69883852c693f314f0f1dd3ab1f025aaf4bd4c6f0708dbeeaa74fe0c9066d7"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/scientific.md",
+      "size": 1741,
+      "sha256": "0d360a3ab10df6d6dd47c9cee76fa18e3a57fd805d52df84e0b7e24ce315befa"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/sketch-notes.md",
+      "size": 1824,
+      "sha256": "9fd928a3c49f9e371b4a2b9e9fc2b8ad678f8be7184e9f79f12c96b1ab1652a0"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/sketch.md",
+      "size": 1691,
+      "sha256": "e74cc5696fbeb7e52be9cf126784c4a8e58787a5810e3b84f2972cdc69689aae"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/vector-illustration.md",
+      "size": 1940,
+      "sha256": "9b28324319a29f82480401e092d513f9b212571d283bc43c6a8d029f829ed027"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/vintage.md",
+      "size": 1819,
+      "sha256": "b10f965bcdd7951927614a958159d1081aba3f841c97096c704f8ab2431642a6"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/warm.md",
+      "size": 1760,
+      "sha256": "bebcacbf585b7dd47939a58923a09708aec708afdd88b0c372efe3c1fe461394"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/styles/watercolor.md",
+      "size": 1815,
+      "sha256": "d66b08079ea4d99d80691fe2a0aef6075ad58ec7adcc1f8976d7ac0249804cb4"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/usage.md",
+      "size": 1691,
+      "sha256": "f21717f816ba0e01854e8d1ed828311b8875f42eddfc4cc3c4b47bcbeadbf7de"
+    },
+    {
+      "path": "skills/tuzi-article-illustrator/references/workflow.md",
+      "size": 12855,
+      "sha256": "db192e6efae9d73f11b162e1a6f3f5147436bdc77fa5da984cc5ec6e810401a4"
+    },
+    {
+      "path": "skills/tuzi-comic/SKILL.md",
+      "size": 12961,
+      "sha256": "e1e442b61510357681eda5d6585aef9998f760a8f47f6221bec061cf3e7710ab"
+    },
+    {
+      "path": "skills/tuzi-comic/references/analysis-framework.md",
+      "size": 5441,
+      "sha256": "02cedcd80b3ec283cd929451a4ab1da0f5fd6bad3807f47908b7f286a5bacc23"
+    },
+    {
+      "path": "skills/tuzi-comic/references/art-styles/chalk.md",
+      "size": 2790,
+      "sha256": "735f5eea5723d1d6c9e136f95d509661dcfdf4aecf376da1a610380561783c06"
+    },
+    {
+      "path": "skills/tuzi-comic/references/art-styles/ink-brush.md",
+      "size": 2569,
+      "sha256": "cf43c5345bc8c80b4f0f7c2ce4810392a489494af248cd8ff6c21831fb839c9a"
+    },
+    {
+      "path": "skills/tuzi-comic/references/art-styles/ligne-claire.md",
+      "size": 2384,
+      "sha256": "8906cb27124d23c3a31953b54b6c30eff4d35608f99b38fe5d05dbcdf7a62cdc"
+    },
+    {
+      "path": "skills/tuzi-comic/references/art-styles/manga.md",
+      "size": 2608,
+      "sha256": "b2ea678169e7caa473205f2c33ce973d9ad7b2a9249efbc156cb946ef6314cf5"
+    },
+    {
+      "path": "skills/tuzi-comic/references/art-styles/realistic.md",
+      "size": 2775,
+      "sha256": "6b12457bc3d30eac36aa47862e387a0ef75899422a2298de4fb361d2fbdeba46"
+    },
+    {
+      "path": "skills/tuzi-comic/references/auto-selection.md",
+      "size": 2584,
+      "sha256": "06232c58be20c82faf79fe36a152e2b95530485debe3f8c4fc9f691a32dce1f0"
+    },
+    {
+      "path": "skills/tuzi-comic/references/base-prompt.md",
+      "size": 3140,
+      "sha256": "9cea612602d354d3ebe5e4d0b4619e615e4ca7b94cfe3c4a012c942db2194d37"
+    },
+    {
+      "path": "skills/tuzi-comic/references/character-template.md",
+      "size": 4876,
+      "sha256": "4a1479a239e0c54de327e16fbb2e58aa707652f66152283669aa94382a598210"
+    },
+    {
+      "path": "skills/tuzi-comic/references/config/first-time-setup.md",
+      "size": 3895,
+      "sha256": "8df917446715f9ad9a873f8c71b0d29bdaef102c5c0d56543fab51dc1cec06d6"
+    },
+    {
+      "path": "skills/tuzi-comic/references/config/preferences-schema.md",
+      "size": 4583,
+      "sha256": "7bd6494ae998f6ed007abc51ae6e67af4039eefc8642e022d456784c613d85d5"
+    },
+    {
+      "path": "skills/tuzi-comic/references/config/watermark-guide.md",
+      "size": 2442,
+      "sha256": "481550506a3f43328dc4494c397d9a504a811f98214476fce9e66252b2120b08"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/cinematic.md",
+      "size": 450,
+      "sha256": "5ac2a2aa0fc0776851e8af478b37b9fc831047a3bd9f4a83347b7927865cb7e5"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/dense.md",
+      "size": 415,
+      "sha256": "0dde755a4f36cca13fd5937cebbb1daebb00769e6480b799773270b6187361e7"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/mixed.md",
+      "size": 429,
+      "sha256": "bd69b3bfca5b5d5986d0b9885645ba24a8a6a26efbb2760ac7cbf249b13c831e"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/splash.md",
+      "size": 471,
+      "sha256": "eb7c74f8c006ddffbb345737732773b55202be3b3f5f4350f2993323b1e5113e"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/standard.md",
+      "size": 440,
+      "sha256": "4b498faee176acbaf6638129bbd91efaab2bbf6dd972facb47b5362884a7a583"
+    },
+    {
+      "path": "skills/tuzi-comic/references/layouts/webtoon.md",
+      "size": 778,
+      "sha256": "2de64e32988aaa14779806007dfdbe382f0b423e0a0cea041d1a1c816ed382e0"
+    },
+    {
+      "path": "skills/tuzi-comic/references/ohmsha-guide.md",
+      "size": 2933,
+      "sha256": "ae764d59a27039ae970423c5f43d692c8adcc7478c48414720a17348abe035c6"
+    },
+    {
+      "path": "skills/tuzi-comic/references/partial-workflows.md",
+      "size": 2960,
+      "sha256": "30d02d80c1f9f29ef2707999c876bba6b84a715b8a43c2650c31f2feec1083e6"
+    },
+    {
+      "path": "skills/tuzi-comic/references/presets/ohmsha.md",
+      "size": 4494,
+      "sha256": "ac6b746438616454df2691b2c8c032d7800786b49b290f60a77abac9022d4e6c"
+    },
+    {
+      "path": "skills/tuzi-comic/references/presets/shoujo.md",
+      "size": 3271,
+      "sha256": "f84b0bf495abd98d10468d398100453b969ae41e5d0fe4f2ee4ff6d18146ecaa"
+    },
+    {
+      "path": "skills/tuzi-comic/references/presets/wuxia.md",
+      "size": 2970,
+      "sha256": "9d4212233b894d59e84cdc07a995cd91b4731fd33c1f111acf50fb20aece9779"
+    },
+    {
+      "path": "skills/tuzi-comic/references/storyboard-template.md",
+      "size": 3982,
+      "sha256": "917836d5fa0e2c19e52dc827c994e5773a56a2d15e44f89805e05259e8747b34"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/action.md",
+      "size": 2269,
+      "sha256": "c62c2f2a64557a20d1d3c29bf60f2cab0f144b5be423fec0d6cddbebf71e7ec4"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/dramatic.md",
+      "size": 1913,
+      "sha256": "02fe6d7dd1b7c49e9f1b12f39f25b570b625567bd52a7a5b3ddf4a11e4f745d7"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/energetic.md",
+      "size": 2173,
+      "sha256": "f2ab2580fa60f03ac69155d6af712322841875b2c0bbbb84bc5d8f3185210571"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/neutral.md",
+      "size": 1356,
+      "sha256": "fc0cd10f068cd5adfba703f903867dd08dbbaf6d1f4eee7a98a107e8e5db68a7"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/romantic.md",
+      "size": 2143,
+      "sha256": "7d51adc7c5b2ae681b64d4d7425900afe7ad38f22a0d30d887bc6e7e1d603c94"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/vintage.md",
+      "size": 2162,
+      "sha256": "6cc33000124283d91c885059e7e7d933b8e7070a6887e412bd8c32c276372564"
+    },
+    {
+      "path": "skills/tuzi-comic/references/tones/warm.md",
+      "size": 1862,
+      "sha256": "a80705960f18d23f1717c52b51e2a681f300dcce1f827fc1a5890fbb16811d1d"
+    },
+    {
+      "path": "skills/tuzi-comic/references/workflow.md",
+      "size": 17016,
+      "sha256": "8b87002cf35f70c58a53b48bacf5f875d93bc3d2ebb7e0c847ef2c0002d73e02"
+    },
+    {
+      "path": "skills/tuzi-compress-image/SKILL.md",
+      "size": 4583,
+      "sha256": "d01b3e0590113b7bf4339e79eb3fc6aeced5ce7f48b5b3feb2a1bf2880c9e8b2"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/SKILL.md",
+      "size": 3725,
+      "sha256": "b8c06fa7e4c37a7f2183b099794bca293709e52e37d3e73af6e93e1bc870e0b7"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/references/config/preferences-schema.md",
+      "size": 1028,
+      "sha256": "3f18f7cc8e97c2ad38559a59806f21bc023e6b7c9dff3929d94493c659240692"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/references/platforms/douyin.md",
+      "size": 877,
+      "sha256": "c061051fa884e76b8676fc8399d4a6d0c893b9ca6ac971abe3df9017f5fd8ce8"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/references/platforms/weixin.md",
+      "size": 988,
+      "sha256": "7eabcd67f5604347c0691a2182345e293d80582066ff60435f593560e9b7acb1"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/references/platforms/x-twitter.md",
+      "size": 886,
+      "sha256": "4c21862676208066c671805ba1b5adaddbc1a7e5dc9f3003ec13be13abb1e1ad"
+    },
+    {
+      "path": "skills/tuzi-copy-polish/references/platforms/xiaohongshu.md",
+      "size": 1306,
+      "sha256": "ba0cc13af3c27e089dc481cf569c1fbbe01e8ce5646d8957ec57f77f46fc20c8"
+    },
+    {
+      "path": "skills/tuzi-cover-image/SKILL.md",
+      "size": 9338,
+      "sha256": "d5c84dde853100e5b3b7ebb234517807899c0694fad15213dd8946e2876bcd2c"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/auto-selection.md",
+      "size": 2589,
+      "sha256": "6fe3295e4dffc04433fa9092a12373cef7a35a35e8faa5d9372597d2a44639f4"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/base-prompt.md",
+      "size": 5138,
+      "sha256": "19661c81ebeb0d4254e54c892875f47c1891b69162eaa7e290106c670952e9ce"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/compatibility.md",
+      "size": 2160,
+      "sha256": "857a0079f1d278b14ea92e6216cb0ac0091eb8e59019198c378406e8b20722a7"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/config/first-time-setup.md",
+      "size": 5586,
+      "sha256": "3ab1e0c4e875d8e80205720387618187613956d514b324e873b0cc6f831b0877"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/config/preferences-schema.md",
+      "size": 8356,
+      "sha256": "bc969b87479981370fcc2dedd4ca5b770b9836798ae07b54ccb9393d788475ec"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/config/watermark-guide.md",
+      "size": 2216,
+      "sha256": "40aad7aa057cd9eb7b16b58dd1e86d30a39d054d752bdf249fbcc659a7ee7a45"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/dimensions/font.md",
+      "size": 4636,
+      "sha256": "76bfcd34de15a352815439d8c675a18c954095f769af98971082a2ae28258bc7"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/dimensions/mood.md",
+      "size": 4085,
+      "sha256": "d2a9b10dc59f050e6bf82a41ffb50c12792c7fbed7f95b94ff3b1e0579d16796"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/dimensions/text.md",
+      "size": 3167,
+      "sha256": "0211f097cb0f2ddfff48825ab2dd9e5156e01e82d5246aeec282106e49e5de89"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/cool.md",
+      "size": 635,
+      "sha256": "d08067670b03b4d5f12e0627735613f3aaf8647308c7321e227590b3d99c2f10"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/dark.md",
+      "size": 645,
+      "sha256": "790b48c90c2c707f3c1550d60ef3360b32f31cc6d99aa97af8dbb9022dec81a9"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/earth.md",
+      "size": 626,
+      "sha256": "cf17248809721a299dadbd35604bdb0cc428cb4a3c528f3fb2a41f5ebf011188"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/elegant.md",
+      "size": 621,
+      "sha256": "b982fbe662366f43edcff21a808d01f5562d42979ef2a4f9a115a54d9490dff2"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/mono.md",
+      "size": 608,
+      "sha256": "0bf9206a46896562638128383e84a87fba7317e8229741088ff660e7edc97165"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/pastel.md",
+      "size": 607,
+      "sha256": "0eca6e45c7ab9a5a03aa07592ade87aefbaa7ef5b2d8a429675d083acebd4f3f"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/retro.md",
+      "size": 825,
+      "sha256": "bae470a8c131c0bb2e66d7e810d7c2f0aea616c7c640578e71bf3f4cf3501340"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/vivid.md",
+      "size": 643,
+      "sha256": "e50b376bdba609c234aa0622650d3d2c4bb1019377943dece37479733d707680"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/palettes/warm.md",
+      "size": 613,
+      "sha256": "19571f5338409e0be015f9ff863d9273ef970ebeaf65c7efa92c7115935c05a3"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/chalk.md",
+      "size": 1086,
+      "sha256": "3ecd1eda4a76405c1d69c97fe6ba7d2aa61910f85b0032be434c50c8501f7eab"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/digital.md",
+      "size": 1080,
+      "sha256": "ad24896fd8bf37cffb43fcb05c176283df01fad11b6f58b1959b1ef797d4e51f"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/flat-vector.md",
+      "size": 1241,
+      "sha256": "c7806bde5cd8b3ecd7d81b7f7e30d13ca90eba83e7ca5fa716689e383c61fc34"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/hand-drawn.md",
+      "size": 1036,
+      "sha256": "36750c1139b68724896ca3729a7386be138c525665956cd0cdff41827fd95603"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/painterly.md",
+      "size": 1045,
+      "sha256": "28be96451ea70d4727ec2a9b145f923dc5dfc02eddd51b817f352bb2b2e0f840"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/renderings/pixel.md",
+      "size": 961,
+      "sha256": "2ee8b1f8240abb9f3755b8594ef7237c3270b8767a87c357a81008e5999cf484"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/style-presets.md",
+      "size": 1258,
+      "sha256": "78d4c3740c46e6bf3bffd2a07d5bddca9ec3d73688ad745df2641c4039de5d9d"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/types.md",
+      "size": 1376,
+      "sha256": "21d19366eeee7b3157c806d631ea3633c451b9ad39c66c8bb285917d0503cb32"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/visual-elements.md",
+      "size": 3274,
+      "sha256": "664df88d191175a98a2a78d4f4e2c25a5f141a8cd8553fd5ac7feeb751eff315"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/workflow/confirm-options.md",
+      "size": 5132,
+      "sha256": "940dd01d2b8ee54b37c84537bd0704c93ffabf9ccca6873f62b1edd0d2d02fce"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/workflow/prompt-template.md",
+      "size": 10627,
+      "sha256": "5a46611a2992b7b4178b4e68bc1c07bf923875bdc493ac26d12d961c3867ac8f"
+    },
+    {
+      "path": "skills/tuzi-cover-image/references/workflow/reference-images.md",
+      "size": 3365,
+      "sha256": "cff62de1515a31e1a4159fd6269688c969b0d29c1a14aa8c30360b7079588da8"
+    },
+    {
+      "path": "skills/tuzi-danger-gemini-web/SKILL.md",
+      "size": 7515,
+      "sha256": "9574eb017c17ac59d0afc7320cb9c8927a55d27d1f54369b0abc41b98eabe288"
+    },
+    {
+      "path": "skills/tuzi-danger-x-to-markdown/SKILL.md",
+      "size": 8732,
+      "sha256": "89bd73cc6388be6812ebe8b8fd7143bf2c44af2ae4b04a68dd6bad2ab5e72bc3"
+    },
+    {
+      "path": "skills/tuzi-danger-x-to-markdown/references/config/first-time-setup.md",
+      "size": 2484,
+      "sha256": "ddf901729086eb7a2e65de32df3873508b6489a2ad5ddbb2998d53a4c120ee86"
+    },
+    {
+      "path": "skills/tuzi-format-markdown/SKILL.md",
+      "size": 11701,
+      "sha256": "813496677d01e3209019f2400cac0e9993ac04f6f8aa4cb8b48448c9fedb050d"
+    },
+    {
+      "path": "skills/tuzi-image-gen/SKILL.md",
+      "size": 14264,
+      "sha256": "52cbdb6ca831bcf59ff8fe985955e9afccf40d84257c5d62b9b778c5a8428366"
+    },
+    {
+      "path": "skills/tuzi-image-gen/references/config/first-time-setup.md",
+      "size": 9880,
+      "sha256": "08a73c2441545c7598258a3c3e0e41e13587138053b361a9e83bc7cc59a51afa"
+    },
+    {
+      "path": "skills/tuzi-image-gen/references/config/preferences-schema.md",
+      "size": 2279,
+      "sha256": "513598519e63c1a24fca93e7b1b8b11686f7921a6d9f8c7c090e1da84c9fa02c"
+    },
+    {
+      "path": "skills/tuzi-infographic/SKILL.md",
+      "size": 11694,
+      "sha256": "7afa1c00b15c6724595c0d4752a2f518e75f5e922130d4b0d7216c96714acf33"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/analysis-framework.md",
+      "size": 7490,
+      "sha256": "666d5682334ffde15bbd095a19d0720aa877b0f8c411cafbb60889f3f16fe71a"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/base-prompt.md",
+      "size": 1082,
+      "sha256": "a0d476aa0042d25d4c757e7f400883a04f586e74920ac822b89a50dffa185d16"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/bento-grid.md",
+      "size": 851,
+      "sha256": "b8dfb690b90d935483c5bfcfbd1476f31b392990fe81b1b67ad571008f6e6e99"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/binary-comparison.md",
+      "size": 1278,
+      "sha256": "6740c77e89b4cd120e2da9c96feb447fb707e40ef42ee1774794337c8079c8ee"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/bridge.md",
+      "size": 907,
+      "sha256": "ead9bd74c76c6de214e0fcee0b6bb756764b10f67ccaba52b591d05136bc7e1d"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/circular-flow.md",
+      "size": 759,
+      "sha256": "96c560cdf274e62cebecdd864e7d7a18ce44863c78cbda3ff62f48233839e859"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/comic-strip.md",
+      "size": 847,
+      "sha256": "3ed52755443e435304cb28925da1f7465bd6186aac2ac125d9336c8e0afed028"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/comparison-matrix.md",
+      "size": 893,
+      "sha256": "77bfeb08fd66287e11db575582262f80a6c8471c5dfa6b9508e3c48e567ae14e"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/dashboard.md",
+      "size": 776,
+      "sha256": "045514ab6f196ff0ab2c7ead9755e955eff582c5cdedc163eb0a4b18aebee2b6"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/dense-modules.md",
+      "size": 3673,
+      "sha256": "5d73084f494c863b5c6186925f0eec0372a80157b63ebc6021379a5659b10420"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/funnel.md",
+      "size": 821,
+      "sha256": "e505f04f334d8da00607972b19b23f9a2e24b6c2cff8cdb8fbe6baa0698c7286"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/hierarchical-layers.md",
+      "size": 1180,
+      "sha256": "5fdacc7c543788a32d9e73b4cc26465e54adec498dd4975cdcff85ca2f2d1da9"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/hub-spoke.md",
+      "size": 865,
+      "sha256": "d79526313a7f6550e5586652d871dee3b958c2ea400242a9a9c3f2bccf4b57a5"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/iceberg.md",
+      "size": 884,
+      "sha256": "26a21caf9a3d8dd4172565953f2cd060bca0b3ab2afd82f54828dc7542f5e9e3"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/isometric-map.md",
+      "size": 833,
+      "sha256": "ec0be8d54e5a8db5182696c637fd8769f9b9a6c7f4f190ca9f6f4ea7fc00732a"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/jigsaw.md",
+      "size": 844,
+      "sha256": "1b5566cdf0981677bf79437a6c5877749a7ecc22fcf1cccc1bee864c9d865e75"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/linear-progression.md",
+      "size": 1238,
+      "sha256": "65dea6f3fc3c131c7d3fc32050e541b3f60e5896699adc0e8624d1c5cc469757"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/periodic-table.md",
+      "size": 774,
+      "sha256": "8fa5c1823092eecd84e88cf8a3f9547e5ce7389dfeec4fd87b6277154f33f858"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/story-mountain.md",
+      "size": 815,
+      "sha256": "251491e38320301caa0e2c29c4d7c73f910f598c8a00f924eb7e58a70cc7f2e8"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/structural-breakdown.md",
+      "size": 1118,
+      "sha256": "eff60da27c0603113a283488824312e1078140872ff204935bf2c3cfe712c1fc"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/tree-branching.md",
+      "size": 913,
+      "sha256": "f493c76aa8d5ace6b5cf96a8ca2480f1131ee2ad41d335fdcb82f3ab83d928fc"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/venn-diagram.md",
+      "size": 825,
+      "sha256": "c0babb164e540dcdc83f9006835024d04e3e2782665ceac4742e59b02a0cfd48"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/layouts/winding-roadmap.md",
+      "size": 799,
+      "sha256": "52dc70d953e795696a71a4331b951cc428283016d8a01e0ffcf9f1d79eb6e4f4"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/structured-content-template.md",
+      "size": 5515,
+      "sha256": "d979b8d4fb37746fbf404d5737ec76e5837f066b97f6bd45c9b9b9478bee0877"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/aged-academia.md",
+      "size": 990,
+      "sha256": "596be4263818615dc491531bb326370a276c3995d13b27a7d3222da7ab8fffd3"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/bold-graphic.md",
+      "size": 920,
+      "sha256": "d7262e681a5d8ca93aea397dbd4f00925724af9d20909adef877f5f117e2dabd"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/chalkboard.md",
+      "size": 2204,
+      "sha256": "d903ffb1bd67b7f05972acbf82fec2305d93c149f458ad434097e4b18ff94df5"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/claymation.md",
+      "size": 654,
+      "sha256": "c55e726c0d1156f2715107dd3b3d3c60af385b48db33b6121cb569494aa59644"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/corporate-memphis.md",
+      "size": 612,
+      "sha256": "156e6e27009fdc3305e97ef242cb1a45fac65a054f73cd62718ce99bf5171ebf"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/craft-handmade.md",
+      "size": 1429,
+      "sha256": "91740549239ab391d18532c83317a137c68cb11ab33ea154130db68a791288c0"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/cyberpunk-neon.md",
+      "size": 625,
+      "sha256": "68fdaa033dbece53c5e788972ab47fc548df621f23c1ab408c7c633b457f6491"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/ikea-manual.md",
+      "size": 572,
+      "sha256": "64816d33fd9fb5c22024d2db48f9e4ca7ca38c64cfad1d020880c7f32ccd5690"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/kawaii.md",
+      "size": 653,
+      "sha256": "d88bf32f4257c13ee68b6b13e7af733aa67b4eedce14e50182a791272f389f3a"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/knolling.md",
+      "size": 584,
+      "sha256": "59302d093c12766b1924e659c406429cc2543055ddf791f0d42760a1b2eaafbd"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/lego-brick.md",
+      "size": 574,
+      "sha256": "3753f54d30e02bce4de89a1ace9db4ba82bd8395ae8f643c3670449aaaab04c7"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/morandi-journal.md",
+      "size": 2233,
+      "sha256": "13d230f40671f05d80c6e8b134e426da1c7f5a463d354ab241ca0f1ee30fec0d"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/origami.md",
+      "size": 607,
+      "sha256": "58f51438267c1499591d272bd7e434283565799889a4b0c75debf2329f2b919b"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/pixel-art.md",
+      "size": 562,
+      "sha256": "1a1dffbccf818e77fd8b16f7a5872e245a934db77ce2aa2a5b6348268bb2f5f3"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/pop-laboratory.md",
+      "size": 2174,
+      "sha256": "c920d07989697c46aa3482fe2b2f4c6387ab803e3f19ca11206a35a2ac7b7ff9"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/retro-pop-grid.md",
+      "size": 2106,
+      "sha256": "d59faa1639c15a6624c51746d9725de50a40c448dbbeba8faf6eb00ac3468023"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/storybook-watercolor.md",
+      "size": 703,
+      "sha256": "d7067bc69f56f3fad42e3f2671c86317c36962f38fd69a181f9d606d6fd54f88"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/subway-map.md",
+      "size": 591,
+      "sha256": "a122e7f9f5b990f804b717d6e696f916922ff61227e72bfe5e540fd51c66d359"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/technical-schematic.md",
+      "size": 983,
+      "sha256": "2b21ce445c6a2b1ef280c2d7b4cb8e87e2f6e720f85cb68a8ba40a5c2d73a12d"
+    },
+    {
+      "path": "skills/tuzi-infographic/references/styles/ui-wireframe.md",
+      "size": 596,
+      "sha256": "9a27502ab6bba76ad042cfa08834053f9e563c76cc8ffb46456cd3db2a6523a3"
+    },
+    {
+      "path": "skills/tuzi-markdown-to-html/SKILL.md",
+      "size": 9634,
+      "sha256": "1d11b3d34ad39bb03a106e2d0a2763d06c93ef2449c5bcfc17b31302b94d3225"
+    },
+    {
+      "path": "skills/tuzi-post-to-wechat/SKILL.md",
+      "size": 15167,
+      "sha256": "52fa62ed3e651bdaed1354da7025076b16fb50c3c878b930821db92445c5fa52"
+    },
+    {
+      "path": "skills/tuzi-post-to-wechat/references/article-posting.md",
+      "size": 2196,
+      "sha256": "9283e5035c45b4454c073035295483c9ce1f646b41ecc00c917b4309de777a32"
+    },
+    {
+      "path": "skills/tuzi-post-to-wechat/references/config/first-time-setup.md",
+      "size": 4190,
+      "sha256": "2358cb21267686069760e386eb6f24d44a75e80df5d93b3794976e8e3c89107c"
+    },
+    {
+      "path": "skills/tuzi-post-to-wechat/references/image-text-posting.md",
+      "size": 2839,
+      "sha256": "adf46a9ee4bbea0445d096f43e2d2c20dd9c8accc29c73526d08def7ffc40b9c"
+    },
+    {
+      "path": "skills/tuzi-post-to-x/SKILL.md",
+      "size": 8480,
+      "sha256": "c734e7a76be015258e549877b78451850a8ce4ef78627c9ff03cd4716f26841e"
+    },
+    {
+      "path": "skills/tuzi-post-to-x/references/articles.md",
+      "size": 4786,
+      "sha256": "12a59cac408420d4df2f8459c192be594887f50f0e612cb807e703811377bd35"
+    },
+    {
+      "path": "skills/tuzi-post-to-x/references/regular-posts.md",
+      "size": 3456,
+      "sha256": "6b0370a3509b5d44c32830dc38f00053c0c7e09653da19d0f66b863c5250a020"
+    },
+    {
+      "path": "skills/tuzi-short-video/SKILL.md",
+      "size": 4771,
+      "sha256": "26ea34aa17b3c9dff1fd2199a8f15cd5a396ed528aaf40419650dcfd596fe1e1"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/config/first-time-setup.md",
+      "size": 1021,
+      "sha256": "bfa6ec479c812fe70eab6b642aaf9410e16a3b09a8158efdc710779aab0226e0"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/config/preferences-schema.md",
+      "size": 603,
+      "sha256": "dc15196ee482c4df352d0fdc831d09c610343d37c1363d711bffd871216922e7"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/platforms/douyin.md",
+      "size": 474,
+      "sha256": "0e652376c2c39e89de95c3e16061688fc0b930cfd326681ad87deaca1b6223f2"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/platforms/weixin-video.md",
+      "size": 497,
+      "sha256": "60f95d2f026c4893669c327d9502ad8a700f853856c639e0fb0ee607e5dcf7b0"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/platforms/x-twitter.md",
+      "size": 457,
+      "sha256": "6f1a59c616e14f6eac4709ae2670eb7cab567c68b40f2da9bb7d7d06780ef1a1"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/platforms/xiaohongshu.md",
+      "size": 476,
+      "sha256": "9e8879476ab51ef6fd07e8fa9f5847b126090f3817ca92d65bc74e169f40b670"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/workflows/long-video.md",
+      "size": 1063,
+      "sha256": "dfaacb67a52ec7c425fb8b3f2085b2581868c7bb2a1e89c5f55e92f0868014fe"
+    },
+    {
+      "path": "skills/tuzi-short-video/references/workflows/single-video.md",
+      "size": 822,
+      "sha256": "a327cce6242bfd2d24c298ad24673bcf2841267f7cab834ccbe79a3e4b60ddaa"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/SKILL.md",
+      "size": 23184,
+      "sha256": "7c9ce2a6a0eb9b44b5d8d3849018ddda3e1af70f9fdfcd71a923a457a1f11e14"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/analysis-framework.md",
+      "size": 5241,
+      "sha256": "fbd91e7268b1b6f501d6479f946d1b8fbfd4c99cc561b60c7a5c8672d8be565b"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/base-prompt.md",
+      "size": 2844,
+      "sha256": "cf345f2a37469b00e66b2ef0f929dea871f6caf22abe03ec496654d3c39c532e"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/config/preferences-schema.md",
+      "size": 3066,
+      "sha256": "385b31a7392a084b439da418cf9b5af777b68a88c43d3654cce37a04191be9f1"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/content-rules.md",
+      "size": 2986,
+      "sha256": "40e28a16d03c26d50b7dfcfcd4a07b88e906405ce77a847dfa35006f7c8be6de"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/design-guidelines.md",
+      "size": 7581,
+      "sha256": "00b85a3982fd7f78f77b02cdbc835db25c3a73e77b3670044014e8474cd919a6"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/dimensions/density.md",
+      "size": 3126,
+      "sha256": "25c535b2bed552c1774c73a132e0cb46c1a40b7f4e6727aeb4d11568f7a9ced4"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/dimensions/mood.md",
+      "size": 3373,
+      "sha256": "45e93847b3787b391e0d0a95af736fa5cde32f8a68b65bc5c3c3c3b47144468a"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/dimensions/presets.md",
+      "size": 4846,
+      "sha256": "3ac55682bff41aa490db07736d303a8b31854b23f49841ba4f089c51a58a6f6b"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/dimensions/texture.md",
+      "size": 1929,
+      "sha256": "14f2ab91dc28f17aca462070803d8fc62aabcfdf9a8a96637cff14c8031575d3"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/dimensions/typography.md",
+      "size": 4062,
+      "sha256": "4c5e51d63c39825b7c9d1277e9ecc2e7fdae8dbc212bb099f175969a5c3d4a15"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/layouts.md",
+      "size": 3086,
+      "sha256": "b29e7f2ec2f98936d684c07cab7ab2e78acf109945b440f2034903ec0939b12e"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/modification-guide.md",
+      "size": 2467,
+      "sha256": "718928981881d50d9906acd47650e2cd35d40e74cdfd0b38fc35c7224e2f985d"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/outline-template.md",
+      "size": 7599,
+      "sha256": "266afb67682f14f098bb54bcbacf49b744a589ece3039f4c60dc6bc49af5ea12"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/blueprint.md",
+      "size": 2277,
+      "sha256": "c29ebd7a994cc1f77fc36698979e03f60510b6c05944b7061bb6431e4dcf441a"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/bold-editorial.md",
+      "size": 2409,
+      "sha256": "e32911cfa650ddbd0df349e7bfd2a77707430df57769c89e4d85a178af833e3f"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/chalkboard.md",
+      "size": 2512,
+      "sha256": "f15f63f8713358a0ea29e0cd00525605edcad1451d8f7b938decf58a7a212db6"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/corporate.md",
+      "size": 2346,
+      "sha256": "c8e806afe9c513517b03bead1bd6baa23522606699a6bd13fc55358b2f41ecc8"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/dark-atmospheric.md",
+      "size": 2435,
+      "sha256": "56f9d7f5a0d0b58c87ba9a30b351e6a6610fe790243a5a687f3c8968ca31dece"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/editorial-infographic.md",
+      "size": 2450,
+      "sha256": "04ee0f2ff86e5ab952ccd2b3c7c97cf8686f30adff84239f90eaa57a73f61e52"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/fantasy-animation.md",
+      "size": 2474,
+      "sha256": "348cdf9c926b8c5641cbb78d8fb085920f5f4d381499111baac06dd591e4f910"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/intuition-machine.md",
+      "size": 2870,
+      "sha256": "aa89d5c701493d80fac6cd51799a3881d9e8ed3cdec5040db5bfc10d240e095e"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/minimal.md",
+      "size": 2036,
+      "sha256": "8edc54afaa281678b1f8ab17baba969782ea5c2e6344ddedaaf085f1d74aed49"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/notion.md",
+      "size": 2133,
+      "sha256": "260feac5ca1871de7ce64ce20f48b85f5089ffbebed8afaeba53b2c62cf805bc"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/pixel-art.md",
+      "size": 2446,
+      "sha256": "6c3cec76c4957c202c3944a5327b51e050b0ef3351c0dbe6b1c5a00541436b54"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/scientific.md",
+      "size": 2448,
+      "sha256": "97b90c4edc54c5bceaa7be3e668ed5eef9122dea0b1e8084989157133c8790b5"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/sketch-notes.md",
+      "size": 2463,
+      "sha256": "5433f589f41629522261f9692b295629b6e15027a375644cac876f777d3f06e0"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/vector-illustration.md",
+      "size": 2646,
+      "sha256": "9811ce8938e45be6fd1dd6c00ed8670b66e79bf0da4aec94b32530fac8fa2c4f"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/vintage.md",
+      "size": 2499,
+      "sha256": "973b177f28b30634f20585ec56a89ef518e4aa0813916600bfeac3faad584644"
+    },
+    {
+      "path": "skills/tuzi-slide-deck/references/styles/watercolor.md",
+      "size": 2349,
+      "sha256": "13985e1f87f0e5efc472ddebcc761987ca8659dcaac55855bd798b4c74a9d908"
+    },
+    {
+      "path": "skills/tuzi-update-claude-md/SKILL.md",
+      "size": 6617,
+      "sha256": "2cd100fd205b73904f1a789ec9ede0017d5b8e06406ea6f1ae47ea1e6678a47b"
+    },
+    {
+      "path": "skills/tuzi-url-to-markdown/SKILL.md",
+      "size": 8949,
+      "sha256": "ee075ec0c527ed48550ac169682c5c5520698681a44561df1080f64e685c373d"
+    },
+    {
+      "path": "skills/tuzi-url-to-markdown/references/config/first-time-setup.md",
+      "size": 2452,
+      "sha256": "dc01264c84e908806c8f3506eb690eb0916fe321d6c6ffad39f8de3368bc3d7b"
+    },
+    {
+      "path": "skills/tuzi-video-gen/SKILL.md",
+      "size": 5378,
+      "sha256": "daa3d8421157d78f7c3f84a095d82a1415b3542b7e5a8aeb57404a2878f63e02"
+    },
+    {
+      "path": "skills/tuzi-video-gen/references/config/first-time-setup.md",
+      "size": 2556,
+      "sha256": "d8c9254689cad52052669b4fee9b25d576d4c7bb795142cf7ae87d5ad8f1d175"
+    },
+    {
+      "path": "skills/tuzi-video-gen/references/config/preferences-schema.md",
+      "size": 980,
+      "sha256": "e78edebb5141f6084dadd018903fa03ad2126835ffba997dc66a94b37b5732bd"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/SKILL.md",
+      "size": 21965,
+      "sha256": "ce15efb76e9ea7e67fd3d57ec18f7fa30e305793e77593155765d630c2ce21bc"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/config/first-time-setup.md",
+      "size": 2974,
+      "sha256": "9213a5ac2d4d2fc69b828ba767862fd724bc19228f467a8fde00c35d5e43be80"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/config/preferences-schema.md",
+      "size": 3067,
+      "sha256": "dcf5cff10da08b85240e1568b41e2775c95d8b1c95c1a7bd9a6cf6b51d43b124"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/config/watermark-guide.md",
+      "size": 1976,
+      "sha256": "1165876eaa9d22e5bc11f8d643614dba6c46b68617778732468af32fa0ce5078"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/elements/canvas.md",
+      "size": 3727,
+      "sha256": "4af085d36797c2943b59d7747fbf1d3c2c18102995fcd67b9a5a853e5b9f04d7"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/elements/decorations.md",
+      "size": 4826,
+      "sha256": "062d85a12754496266118f7f4eb44ee517e7c5cd6768afa5cdbceb9756b22397"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/elements/image-effects.md",
+      "size": 2990,
+      "sha256": "27833f3c7415f152dd50578a7ce7e2b0bcce98afe216e9967b993a1e04da9174"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/elements/typography.md",
+      "size": 3258,
+      "sha256": "7b7fd06c6efd635ba017a1495f73b094b1abdf4a7d9635b35f964f596b60b3d2"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/bold.md",
+      "size": 1577,
+      "sha256": "90a90e0f1d1da54c2725052fc7a9f4a4be35ee0c8e7b15c44aed280012409596"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/chalkboard.md",
+      "size": 2324,
+      "sha256": "267859fa9aee5f58a959c683ba2bca503cd91394cf9d2daefa6a57ab4f1ad6ca"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/cute.md",
+      "size": 1565,
+      "sha256": "1a561208c3a5118af9409060840f9fbda00cd525a56c6dc246b1151f1ba9d896"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/fresh.md",
+      "size": 1496,
+      "sha256": "13d48276abf8d489f8fdc9dd07a6f2a8603e37d66193fe0a955af1e26c66de5f"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/minimal.md",
+      "size": 1418,
+      "sha256": "9213d97718596a601ca74fda7b0ebc4cebaa87bf1581a089adabb7cd871f02f0"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/notion.md",
+      "size": 1591,
+      "sha256": "83a83078d76567677827d647e8516bde48ff8efa30aaa61a8a45db970d83798e"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/pop.md",
+      "size": 1528,
+      "sha256": "1e33d6e49e810f24e6958f883ec918a7f37de995d717b087bd29b411264edae8"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/retro.md",
+      "size": 1483,
+      "sha256": "7c10c253ed0230356fd2ce2679e2c6fc973e995c568348a976491df560b5e817"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/study-notes.md",
+      "size": 2977,
+      "sha256": "777e50d3c7be5be0d3a70350abb76fe19e147f44d3c5b54e329c1efb0fd627e0"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/presets/warm.md",
+      "size": 1476,
+      "sha256": "e8f7499c1873f85e71a4ae25a0fa8988f2698e80e8d8cfc3d72b083526def0ef"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/workflows/analysis-framework.md",
+      "size": 7224,
+      "sha256": "5c76cbfbbccf9194a2bd4f344a5b235fde42ebeed4fe27be2523857639692e85"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/workflows/outline-template.md",
+      "size": 6101,
+      "sha256": "ad140ce299bf611d074a67cab4bc0e82f350b21d4c9b7d880605926b3ad6a020"
+    },
+    {
+      "path": "skills/tuzi-xhs-images/references/workflows/prompt-assembly.md",
+      "size": 6812,
+      "sha256": "df6ab76cf319b8ea7818edaad21cf9e457bfa2fcb648866b68cf0fa849e6a98a"
+    }
+  ]
+}

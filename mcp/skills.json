@@ -1,0 +1,296 @@
+{
+  "tuzi-article-illustrator": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "illustration_plan",
+      "images"
+    ],
+    "limitations": []
+  },
+  "tuzi-comic": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [
+      "document_export"
+    ],
+    "outputs": [
+      "storyboard",
+      "page_images"
+    ],
+    "limitations": [
+      "合并 PDF 需要额外的文档导出工具。"
+    ]
+  },
+  "tuzi-compress-image": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "image_compression"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "compressed_image"
+    ],
+    "limitations": [
+      "生成图片不能代替压缩原始文件；需要真正的图片压缩工具。"
+    ]
+  },
+  "tuzi-copy-polish": {
+    "adapter": "text",
+    "dependencies": [],
+    "required_capabilities": [],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "polished_copy"
+    ],
+    "limitations": [
+      "向原文件追加结果需要宿主提供文件写入能力。"
+    ]
+  },
+  "tuzi-cover-image": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "cover_image"
+    ],
+    "limitations": []
+  },
+  "tuzi-danger-gemini-web": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "gemini_web_session"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "text",
+      "images"
+    ],
+    "limitations": [
+      "需要独立的 Gemini Web 会话与用户同意；不能自动替换成收费的图片或文本 API。"
+    ]
+  },
+  "tuzi-danger-x-to-markdown": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "x_content_read"
+    ],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "markdown"
+    ],
+    "limitations": [
+      "读取 X 内容需要专用抓取工具及原技能要求的用户同意；不能凭链接编造正文。"
+    ]
+  },
+  "tuzi-format-markdown": {
+    "adapter": "text",
+    "dependencies": [],
+    "required_capabilities": [],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "formatted_markdown"
+    ],
+    "limitations": [
+      "可在对话中返回排版结果；本地脚本的自动纠错与文件落盘需要额外工具。"
+    ]
+  },
+  "tuzi-image-gen": {
+    "adapter": "image",
+    "dependencies": [],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "images"
+    ],
+    "limitations": [
+      "仅支持宿主图片工具实际开放的模型、尺寸和参考图参数。"
+    ]
+  },
+  "tuzi-infographic": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "infographic"
+    ],
+    "limitations": []
+  },
+  "tuzi-markdown-to-html": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "markdown_rendering"
+    ],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "styled_html"
+    ],
+    "limitations": [
+      "完整主题、公式、图表及内联 CSS 依赖真正的渲染器，文本模型不能保证等价转换。"
+    ]
+  },
+  "tuzi-post-to-wechat": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "wechat_publish"
+    ],
+    "optional_capabilities": [
+      "markdown_rendering"
+    ],
+    "outputs": [
+      "wechat_draft_or_post"
+    ],
+    "limitations": [
+      "需要微信公众号发布工具与授权；生成文章不等于已保存草稿或发布。"
+    ]
+  },
+  "tuzi-post-to-x": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "x_publish"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "x_post_or_article"
+    ],
+    "limitations": [
+      "需要 X 发布工具与授权；生成文案不等于已发推。"
+    ]
+  },
+  "tuzi-short-video": {
+    "adapter": "video",
+    "dependencies": [
+      "tuzi-video-gen"
+    ],
+    "required_capabilities": [
+      "video_generation"
+    ],
+    "optional_capabilities": [
+      "video_editing"
+    ],
+    "outputs": [
+      "video_script",
+      "video_clips"
+    ],
+    "limitations": [
+      "多段拼接、抽取尾帧、配音、配乐和字幕需要额外的视频编辑工具。"
+    ]
+  },
+  "tuzi-slide-deck": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [
+      "document_export"
+    ],
+    "outputs": [
+      "slide_outline",
+      "slide_images"
+    ],
+    "limitations": [
+      "生成幻灯片图片不等于生成可下载的 PPTX/PDF；导出需要额外工具。"
+    ]
+  },
+  "tuzi-update-claude-md": {
+    "adapter": "text",
+    "dependencies": [],
+    "required_capabilities": [],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "proposed_rules"
+    ],
+    "limitations": [
+      "缺少仓库读写能力时只提供规则建议；不能宣称已修改 CLAUDE.md。"
+    ]
+  },
+  "tuzi-url-to-markdown": {
+    "adapter": "external",
+    "dependencies": [],
+    "required_capabilities": [
+      "web_content_read"
+    ],
+    "optional_capabilities": [
+      "file_write"
+    ],
+    "outputs": [
+      "markdown"
+    ],
+    "limitations": [
+      "需要浏览器或网页读取工具；登录页需要用户自己的授权会话。"
+    ]
+  },
+  "tuzi-video-gen": {
+    "adapter": "video",
+    "dependencies": [],
+    "required_capabilities": [
+      "video_generation"
+    ],
+    "optional_capabilities": [
+      "video_editing"
+    ],
+    "outputs": [
+      "video_clips"
+    ],
+    "limitations": [
+      "模型、时长、尺寸以工具实际能力为准；长视频拼接及尾帧衔接需要额外工具。"
+    ]
+  },
+  "tuzi-xhs-images": {
+    "adapter": "image",
+    "dependencies": [
+      "tuzi-image-gen"
+    ],
+    "required_capabilities": [
+      "image_generation"
+    ],
+    "optional_capabilities": [],
+    "outputs": [
+      "image_series",
+      "copy"
+    ],
+    "limitations": []
+  }
+}

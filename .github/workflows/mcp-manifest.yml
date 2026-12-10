@@ -1,0 +1,16 @@
+name: MCP manifest
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - run: bun scripts/build-mcp-manifest.ts --check
+      - run: bun test scripts/build-mcp-manifest.test.ts

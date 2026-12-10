@@ -4,6 +4,12 @@
 
 AI 内容生成技能集，支持 Claude Code 和 OpenClaw，由兔子API (api.tu-zi.com) 驱动。
 
+## MCP 服务接入
+
+MCP 服务可通过 [`mcp/manifest.json`](./mcp/manifest.json) 发现全部 19 个技能，并按需读取技能正文、风格参考和 MCP 执行说明。默认仓库、`main` 分支、技能目录及同步策略已内置在清单中，无需用户逐项配置或本地安装。
+
+服务端需按 [MCP 接入约定](./mcp/README.md) 实现同步、校验、缓存和工具映射。技能不自带执行环境：图片与视频调用现有生成工具，发布、压缩、浏览器及 PPTX/PDF 导出需要对应工具支持。
+
 ## 前置要求
 
 - 已安装 Node.js 环境
